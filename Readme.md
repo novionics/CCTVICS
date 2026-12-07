@@ -16,6 +16,8 @@ Panduan untuk mencoba menggabungkan kamera CCTV IP ke satu dashboard dan merekam
 - [5. Buka dashboard](#5-buka-dashboard-shinobi)
 - [6. Tambahkan dan uji kamera](#6-tambahkan-dan-uji-kamera)
 - [7. Siapkan penyimpanan rekaman](#7-siapkan-penyimpanan-rekaman)
+- [Akses jarak jauh](#akses-jarak-jauh)
+- [Pola penerapan untuk beberapa klien](#pola-penerapan-untuk-beberapa-klien)
 - [Pemecahan masalah](#pemecahan-masalah)
 - [Referensi](#referensi)
 
@@ -153,6 +155,68 @@ Sebelum memakai hard disk eksternal:
 
 Jangan menyalin perintah format atau mount dari panduan lain sebelum memastikan nama perangkat disk dengan benar. Salah memilih disk dapat menghapus data pada disk lain.
 
+## Akses jarak jauh
+
+Untuk membuka dashboard saat berada di luar rumah, gunakan jaringan privat seperti **Tailscale**. Cara ini tidak memerlukan port forwarding di router atau IP publik statis. Jangan membuka port Shinobi langsung ke internet.
+
+### Tailscale (disarankan)
+
+1. Pasang Tailscale di server Ubuntu mengikuti [petunjuk instalasi resmi untuk Linux](https://tailscale.com/docs/install/linux). Setelah terpasang, jalankan:
+
+   ```bash
+   sudo tailscale up
+   ```
+
+2. Ikuti tautan autentikasi yang ditampilkan dan masuk ke akun Tailscale Anda.
+3. Pasang aplikasi Tailscale di HP, masuk ke akun/tailnet yang sama, lalu aktifkan koneksinya.
+4. Cari alamat IP Tailscale server melalui aplikasi atau perintah `tailscale ip -4` di server. Dari HP, buka alamat tersebut dengan port Shinobi:
+
+   ```text
+   http://ALAMAT-IP-TAILSCALE:8080
+   ```
+
+   Ganti `8080` jika instalasi Shinobi Anda menggunakan port lain.
+
+Pastikan dashboard sudah dapat dibuka dari jaringan lokal terlebih dahulu. Tetap gunakan akun Shinobi dengan kata sandi kuat; koneksi Tailscale membatasi jalur jaringan, tetapi tidak menggantikan autentikasi Shinobi. Batasi perangkat dan pengguna yang diberi akses ke tailnet.
+
+### Cloudflare Tunnel (alternatif)
+
+Tunnel dapat menyediakan akses melalui alamat web tanpa aplikasi VPN di HP, tetapi membuat layanan dapat dijangkau dari internet. Gunakan hanya jika tunnel dilindungi [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/) dengan aturan masuk yang membatasi pengguna. Jangan menerbitkan dashboard Shinobi tanpa lapisan autentikasi tersebut. Ikuti [dokumentasi Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) untuk membuat tunnel; fitur dan persyaratan akun dapat berubah.
+
+### Kualitas streaming dari luar rumah
+
+- Kelancaran live view bergantung pada kecepatan upload internet rumah, bitrate stream yang ditonton, jumlah kamera yang dibuka, dan jaringan HP. Uji satu kamera lebih dulu; gunakan sub-stream beresolusi atau bitrate lebih rendah jika tersedia.
+- Akses rekaman atau beberapa live view sekaligus dapat memakai bandwidth lebih besar. Pemantauan jarak jauh tidak mengubah beban server saat kamera merekam.
+- Jika hanya perlu melihat live view dan koneksi rumah lambat, aplikasi resmi kamera dapat menjadi alternatif, dengan mempertimbangkan pengaturan privasi dan keamanan akun layanan kamera.
+
+## Pola penerapan untuk beberapa klien
+
+Jika sistem dipasang di beberapa lokasi, perlakukan setiap lokasi sebagai instalasi mandiri: satu server Shinobi, penyimpanan rekaman, konfigurasi kamera, dan identitas akses jarak jauh tersendiri. Hindari memakai ulang kredensial atau data antar-klien.
+
+### Akses perangkat di lokasi klien
+
+- Perangkat di jaringan lokal dapat membuka Shinobi melalui IP lokal server, misalnya `http://192.168.1.50:8080`. Reservasi DHCP pada router membantu menjaga alamat IP tetap sama. Akses lokal dapat tetap berfungsi saat internet mati, selama server dan jaringan lokal tetap aktif.
+- Dari luar lokasi, gunakan hostname melalui Cloudflare Tunnel dengan kebijakan Cloudflare Access, atau jaringan privat seperti Tailscale. Tunnel tidak memerlukan port forwarding, tetapi akses publik harus tetap dibatasi dengan kebijakan autentikasi.
+- Browser adalah pilihan awal yang paling mudah untuk HP dan komputer. Chrome dapat memasang situs sebagai aplikasi web jika opsi tersebut tersedia; pemasangan ini tidak otomatis membuat sesi login aman atau selalu tersimpan. Jangan menyimpan kata sandi di perangkat kasir atau perangkat bersama.
+- [Shinobi Go](https://shinobi.video/go) tercantum sebagai versi beta eksperimental. Uji terlebih dahulu pada perangkat dan server klien, dan pastikan fitur serta persyaratan lisensinya sesuai sebelum menjadikannya cara akses utama.
+- Pemutar atau aplikasi pihak ketiga bukan pengganti penuh dashboard Shinobi. Uji kompatibilitas dan hak aksesnya; jangan menaruh URL stream RTSP atau kredensial kamera pada perangkat bersama.
+
+### Akun dan batas akses
+
+Buat akun Shinobi terpisah untuk pemilik dan staf, lalu batasi akun staf ke kamera yang memang perlu dilihat. Shinobi mendukung akun terbatas dengan pengaturan izin per kamera; periksa dan uji izin playback, ekspor, atau penghapusan yang tersedia pada versi terpasang sebelum serah terima.
+
+Pembatasan akun Shinobi saja tidak menjamin akun staf hanya dapat dipakai dari Wi-Fi toko. Jika akses lokal saja merupakan persyaratan, terapkan pembatasan jaringan di router atau firewall dan uji dari jaringan lain. Simpan akun admin untuk pengelolaan, jangan dipakai bersama oleh semua pengguna.
+
+### Pengelolaan beberapa instalasi
+
+- Dashboard Cloudflare dapat membantu mengelola tunnel, tetapi tunnel tidak otomatis memberi akses terminal SSH atau mengelola kamera dan rekaman Shinobi. Jika dukungan jarak jauh melalui SSH dibutuhkan, siapkan akses SSH secara terpisah melalui [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/) atau VPN privat, gunakan identitas individual, dan berikan akses hanya dengan persetujuan klien.
+- Utamakan akun Cloudflare milik klien dengan akses dukungan yang didelegasikan. Jika beberapa klien dikelola dalam satu akun, pisahkan hostname, tunnel, kebijakan akses, dan kredensial; batasi siapa yang dapat mengakses tiap instalasi.
+- Shinobi juga mendokumentasikan [Management Portal untuk beberapa server](https://docs.shinobi.video/system/central-management), tetapi dokumentasinya menyebut status beta, persyaratan lisensi Pro dan branch tertentu. Verifikasi persyaratan terbaru sebelum mengandalkannya untuk operasional.
+
+### Menyiapkan image dasar
+
+Image Ubuntu/Shinobi yang bersih dapat membantu menstandarkan instalasi, tetapi jangan mengkloning image yang sudah berisi rekaman, kredensial, token tunnel, atau identitas mesin. Buat identitas unik untuk setiap server dan daftarkan tunnel serta akun klien secara terpisah. Uji instalasi, akses lokal/jarak jauh, izin akun, dan pemulihan rekaman pada setiap lokasi; waktu setup bergantung pada jaringan dan kamera klien.
+
 ## Pemecahan masalah
 
 | Masalah | Periksa |
@@ -169,4 +233,6 @@ Jangan menyalin perintah format atau mount dari panduan lain sebelum memastikan 
 - [Instalasi Shinobi — The Ninja Way](https://docs.shinobi.video/installation/ninja-way)
 - [Persyaratan instalasi Shinobi](https://docs.shinobi.video/installation)
 - [Rekomendasi perangkat keras Shinobi](https://docs.shinobi.video/installation/hardware)
+- [Akun terbatas Shinobi](https://docs.shinobi.video/configure/add-limited-accounts)
+- [Memasang situs sebagai aplikasi web di Chrome](https://support.google.com/chrome/answer/9658361?hl=id)
 - [Unduh Ubuntu Server](https://ubuntu.com/download/server)
