@@ -1,0 +1,192 @@
+---
+import Ikon from './Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+import { waLink } from '../lib/wa';
+
+const k = bisnis.kalkulator;
+const hdd = Object.keys(k.hargaHdd);
+const hddAwal = hdd.includes('1TB') ? '1TB' : hdd[0];
+const waUmum = waLink(bisnis.kontak.whatsapp, `Halo ${bisnis.nama}, saya ingin tanya perkiraan harga pasang CCTV.`);
+---
+<section id="kalkulator" class="bagian bagian--gelap">
+  <div class="container kalk">
+    <div class="kalk__teks">
+      <h2>Hitung perkiraan harga</h2>
+      <p class="bagian__pengantar">
+        Pilih kebutuhan Anda untuk melihat kisaran biaya, sudah termasuk kamera, perekam, harddisk, kabel, dan pemasangan.
+      </p>
+      <p class="catatan">Harga final kami tentukan setelah survei lokasi, gratis.</p>
+    </div>
+
+    <form class="kalk__form" data-kalkulator data-konfig={JSON.stringify(k)} data-wa={bisnis.kontak.whatsapp} novalidate>
+      <div class="baris">
+        <label for="jumlah">Jumlah kamera</label>
+        <div class="jumlah">
+          <button type="button" data-ubah="-1" aria-label="Kurangi kamera">−</button>
+          <input id="jumlah" name="jumlah" type="number" inputmode="numeric" min="1" max={k.maksKamera} value="4" />
+          <button type="button" data-ubah="1" aria-label="Tambah kamera">+</button>
+        </div>
+      </div>
+
+      <fieldset class="baris">
+        <legend>Jenis kamera</legend>
+        <div class="pilihan">
+          <label><input type="radio" name="jenis" value="analog" checked /> <span><strong>Analog</strong> Hemat, cocok untuk rumah dan toko</span></label>
+          <label><input type="radio" name="jenis" value="ip" /> <span><strong>IP</strong> Lebih tajam, untuk kantor dan instansi</span></label>
+        </div>
+      </fieldset>
+
+      <div class="baris">
+        <label for="hdd">Harddisk rekaman</label>
+        <select id="hdd" name="hdd">
+          {hdd.map((h) => <option value={h} selected={h === hddAwal}>{h}</option>)}
+        </select>
+      </div>
+
+      <label class="centang">
+        <input type="checkbox" name="aksesHp" checked /> Bisa dipantau dari HP
+      </label>
+
+      <output class="hasil" for="jumlah hdd" aria-live="polite" data-hasil>
+        <span class="hasil__label">Perkiraan biaya</span>
+        <span class="hasil__angka" data-angka>—</span>
+        <span class="hasil__ket" data-ket></span>
+      </output>
+
+      <a class="btn btn-wa kirim" href={waUmum} target="_blank" rel="noopener" data-kirim>
+        <Ikon nama="wa" ukuran={22} /> <span data-kirim-teks>Kirim rincian ke WhatsApp</span>
+      </a>
+      <noscript>
+        <p class="catatan">Kalkulator butuh JavaScript. <a href={waUmum}>Tanyakan harga langsung via WhatsApp</a>.</p>
+      </noscript>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { formatRupiah, hitungPerkiraan, type InputKalkulator } from '../lib/kalkulator';
+  import { pesanKalkulator, waLink } from '../lib/wa';
+  import type { KonfigKalkulator, JenisKamera } from '../lib/types';
+
+  const form = document.querySelector<HTMLFormElement>('[data-kalkulator]');
+  if (form) {
+    const konfig = JSON.parse(form.dataset.konfig ?? '{}') as KonfigKalkulator;
+    const nomor = form.dataset.wa ?? '';
+    const jumlah = form.querySelector<HTMLInputElement>('#jumlah')!;
+    const angka = form.querySelector<HTMLElement>('[data-angka]')!;
+    const ket = form.querySelector<HTMLElement>('[data-ket]')!;
+    const kirim = form.querySelector<HTMLAnchorElement>('[data-kirim]')!;
+    const kirimTeks = form.querySelector<HTMLElement>('[data-kirim-teks]')!;
+
+    const baca = (): InputKalkulator => {
+      const data = new FormData(form);
+      return {
+        jumlahKamera: jumlah.value.trim() === '' ? Number.NaN : Number(jumlah.value),
+        jenis: (data.get('jenis') as JenisKamera) ?? 'analog',
+        hdd: String(data.get('hdd')),
+        aksesHp: data.get('aksesHp') !== null,
+      };
+    };
+
+    const perbarui = () => {
+      const input = baca();
+      const hasil = hitungPerkiraan(input, konfig);
+      if (hasil.status === 'ok') {
+        angka.textContent = `${formatRupiah(hasil.min)} – ${formatRupiah(hasil.max)}`;
+        ket.textContent = `Termasuk perekam ${input.jenis === 'ip' ? 'NVR' : 'DVR'} ${hasil.kanal} channel.`;
+        kirim.hidden = false;
+        kirimTeks.textContent = 'Kirim rincian ke WhatsApp';
+        kirim.href = waLink(nomor, pesanKalkulator(input, hasil));
+      } else if (hasil.status === 'survei') {
+        angka.textContent = 'Perlu survei';
+        ket.textContent = `Lebih dari ${konfig.maksKamera} kamera? Kami survei dulu, gratis.`;
+        kirim.hidden = false;
+        kirimTeks.textContent = 'Minta survei via WhatsApp';
+        kirim.href = waLink(nomor, `Halo, saya butuh lebih dari ${konfig.maksKamera} kamera CCTV. Bisa dijadwalkan survei?`);
+      } else {
+        angka.textContent = '—';
+        ket.textContent = `Masukkan jumlah kamera 1–${konfig.maksKamera}.`;
+        kirim.hidden = true;
+      }
+    };
+
+    form.querySelectorAll<HTMLButtonElement>('[data-ubah]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const sekarang = Number.isFinite(Number(jumlah.value)) && jumlah.value !== '' ? Math.round(Number(jumlah.value)) : 0;
+        jumlah.value = String(Math.max(1, sekarang + Number(b.dataset.ubah)));
+        perbarui();
+      }),
+    );
+    form.addEventListener('input', perbarui);
+    form.addEventListener('change', perbarui);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    perbarui();
+  }
+</script>
+
+<style>
+  .kalk { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .catatan { color: var(--kuning); font-weight: 600; }
+  .catatan a { color: inherit; }
+
+  .kalk__form {
+    background: var(--putih); color: var(--tinta);
+    border-radius: var(--r-besar);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: grid; gap: 1.4rem;
+    border-top: 6px solid var(--kuning);
+  }
+  .baris { border: 0; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .baris > label, legend { font-weight: 700; padding: 0; margin-bottom: 0.5rem; }
+
+  .jumlah { display: flex; max-width: 12rem; }
+  .jumlah button {
+    width: 48px; border: 2px solid var(--garis); background: var(--kertas);
+    font: inherit; font-size: 1.4rem; font-weight: 700; cursor: pointer; color: var(--malam);
+  }
+  .jumlah button:first-child { border-radius: var(--r-kecil) 0 0 var(--r-kecil); }
+  .jumlah button:last-child { border-radius: 0 var(--r-kecil) var(--r-kecil) 0; }
+  .jumlah input {
+    width: 100%; min-height: 48px; text-align: center;
+    border: 2px solid var(--garis); border-inline: 0;
+    font: inherit; font-size: 1.2rem; font-weight: 700;
+    -moz-appearance: textfield;
+  }
+  .jumlah input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+  .pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .pilihan label {
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    border: 2px solid var(--garis); border-radius: var(--r-kecil);
+    padding: 0.75rem; cursor: pointer; font-size: 0.95rem; color: var(--baja);
+  }
+  .pilihan label:has(input:checked) { border-color: var(--malam); background: #eef2f8; }
+  .pilihan strong { display: block; color: var(--tinta); font-size: 1rem; }
+  .pilihan input { margin-top: 0.3rem; accent-color: var(--malam); }
+
+  select {
+    min-height: 48px; max-width: 12rem;
+    border: 2px solid var(--garis); border-radius: var(--r-kecil);
+    font: inherit; padding: 0 0.75rem; background: var(--putih);
+  }
+  .centang { display: flex; gap: 0.6rem; align-items: center; font-weight: 600; cursor: pointer; }
+  .centang input { width: 1.2rem; height: 1.2rem; accent-color: var(--malam); }
+
+  .hasil {
+    display: grid; gap: 0.15rem;
+    background: var(--malam); color: var(--putih);
+    border-radius: var(--r-kecil); padding: 1rem 1.25rem;
+  }
+  .hasil__label { font-size: 0.9rem; color: #b8c3d6; }
+  .hasil__angka { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 800; font-stretch: 112%; color: var(--kuning); }
+  .hasil__ket { font-size: 0.9rem; color: #d5ddea; }
+  .kirim { justify-content: center; }
+  .kirim[hidden] { display: none; }
+
+  @media (max-width: 860px) {
+    .kalk { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .pilihan { grid-template-columns: 1fr; }
+  }
+</style>
