@@ -1,0 +1,40 @@
+---
+import Ikon from './Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+import { waLink } from '../lib/wa';
+const k = bisnis.kontak;
+const wa = waLink(k.whatsapp, `Halo ${bisnis.nama}, saya ingin tanya soal CCTV.`);
+---
+<section id="kontak" class="bagian">
+  <div class="container kontak">
+    <div>
+      <h2>Hubungi kami</h2>
+      <p class="bagian__pengantar">Paling cepat lewat WhatsApp. Ceritakan lokasi dan kebutuhan Anda, kami balas di jam kerja.</p>
+      <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Ikon nama="wa" ukuran={22} /> Chat WhatsApp</a>
+      <ul class="info">
+        {k.telepon && <li><Ikon nama="telepon" /><a href={`tel:${k.telepon}`}>{k.telepon}</a></li>}
+        {k.email && <li><Ikon nama="email" /><a href={`mailto:${k.email}`}>{k.email}</a></li>}
+        {k.alamat && <li><Ikon nama="lokasi" /><span>{k.alamat}</span></li>}
+        {k.jamOperasional && <li><Ikon nama="jam" /><span>{k.jamOperasional}</span></li>}
+      </ul>
+      {k.mapsUrl && <a class="btn btn-garis" href={k.mapsUrl} target="_blank" rel="noopener">Buka di Google Maps</a>}
+    </div>
+    {k.mapsEmbedUrl && (
+      <iframe
+        class="peta"
+        src={k.mapsEmbedUrl}
+        title={`Peta lokasi ${bisnis.nama}`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    )}
+  </div>
+</section>
+<style>
+  .kontak { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .info { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 0.9rem; }
+  .info li { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .info :global(svg) { flex: none; color: var(--malam); margin-top: 0.15rem; }
+  .peta { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: var(--r-besar); background: var(--garis); }
+  @media (max-width: 860px) { .kontak { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,26 @@
+---
+import type { Proyek } from '../lib/types';
+import { url } from '../lib/url';
+interface Props { proyek: Proyek }
+const { proyek } = Astro.props;
+---
+<article class="proyek" data-kategori={proyek.kategori}>
+  <img src={url(proyek.foto)} alt={`${proyek.judul}, ${proyek.lokasi}`} width="480" height="400" loading="lazy" decoding="async" />
+  <div class="proyek__isi">
+    <p class="proyek__meta"><span class="tag">{proyek.kategori}</span> {proyek.lokasi}, {proyek.tahun}</p>
+    <h3>{proyek.judul}</h3>
+    <p>{proyek.deskripsi}</p>
+    <p class="proyek__kamera">{proyek.jumlahKamera} kamera</p>
+  </div>
+</article>
+<style>
+  .proyek { background: var(--putih); border: 1px solid var(--garis); border-radius: var(--r-besar); overflow: hidden; display: flex; flex-direction: column; }
+  .proyek[hidden] { display: none; }
+  .proyek img { width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; }
+  .proyek__isi { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+  .proyek__meta { color: var(--baja); font-size: 0.9rem; margin-bottom: 0.5rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .tag { background: var(--malam); color: var(--kuning); font-weight: 700; font-size: 0.8rem; padding: 0.1rem 0.5rem; border-radius: 4px; }
+  .proyek h3 { margin-bottom: 0.4rem; }
+  .proyek p { margin-bottom: 0.75rem; }
+  .proyek__kamera { margin-top: auto; margin-bottom: 0 !important; font-weight: 700; }
+</style>
