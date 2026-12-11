@@ -45,7 +45,7 @@ Hampir semua isi website ada di **satu file**: [`src/data/bisnis.json`](src/data
    - Ukuran yang disarankan: lebar sekitar 1200 px, rasio 6:5, dan sudah dikompres.
 7. `klien` dan `testimoni`: hanya cantumkan klien dan testimoni asli yang sudah memberi izin. Hapus semua entri yang berakhiran `(contoh)`. Logo klien boleh dikosongkan; jika dikosongkan, yang tampil adalah namanya.
 8. `faq`, `layanan`, `statistik`, `garansi`, `areaLayanan`.
-9. Setelah semua diganti, ubah `"dummy": true` menjadi `"dummy": false`. Pita kuning dan peringatan saat build akan hilang.
+9. Setelah semua diganti, ubah `"dummy": true` menjadi `"dummy": false`. Pita kuning dan peringatan saat build akan hilang, dan website mulai boleh diindeks Google. Selama masih `true`, halaman diberi tag `noindex` agar data contoh tidak muncul di hasil pencarian.
 10. Ganti logo di `public/favicon.svg` (dipakai juga di header lewat `logo`).
 
 Jalankan `npm test`. Tes akan gagal jika, misalnya, nomor WhatsApp tidak berformat `62…` atau kategori portofolio salah ketik.
