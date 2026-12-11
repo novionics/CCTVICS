@@ -1,0 +1,26 @@
+---
+import Ikon from './Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+import { waLink } from '../lib/wa';
+const href = waLink(bisnis.kontak.whatsapp, `Halo ${bisnis.nama}, saya ingin tanya soal CCTV.`);
+---
+<a class="wa-melayang" href={href} target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <Ikon nama="wa" ukuran={30} />
+</a>
+<style>
+  .wa-melayang {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 50;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--wa);
+    color: var(--wa-gelap);
+    box-shadow: 0 6px 20px rgb(11 61 34 / 0.35);
+  }
+  .wa-melayang:hover { background: #1fbf5b; }
+</style>

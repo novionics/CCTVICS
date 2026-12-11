@@ -1,0 +1,38 @@
+---
+const langkah = [
+  ['Konsultasi', 'Ceritakan kebutuhan Anda lewat WhatsApp: lokasi, area yang ingin diawasi, dan anggaran.'],
+  ['Survei lokasi', 'Kami datang gratis untuk menentukan titik kamera, jalur kabel, dan harga final.'],
+  ['Pemasangan', 'Kamera dan perekam dipasang rapi, umumnya selesai dalam 1 hari untuk 2–4 kamera.'],
+  ['Serah terima & garansi', 'Kami ajarkan cara memutar rekaman dan memantau dari HP, lalu garansi mulai berlaku.'],
+];
+---
+<section class="bagian bagian--putih" aria-labelledby="judul-cara">
+  <div class="container">
+    <h2 id="judul-cara">Cara kerja kami</h2>
+    <ol class="langkah">
+      {langkah.map(([judul, isi]) => (
+        <li>
+          <h3>{judul}</h3>
+          <p>{isi}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .langkah {
+    list-style: none; margin: 2rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem;
+    counter-reset: langkah;
+  }
+  .langkah li { counter-increment: langkah; position: relative; padding-top: 3.5rem; }
+  .langkah li::before {
+    content: counter(langkah);
+    position: absolute; top: 0; left: 0;
+    width: 2.6rem; height: 2.6rem; display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--malam); color: var(--kuning);
+    font-weight: 800; font-size: 1.15rem;
+  }
+  .langkah p { color: var(--baja); margin: 0; }
+</style>

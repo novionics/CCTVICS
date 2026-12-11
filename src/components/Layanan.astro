@@ -1,0 +1,33 @@
+---
+import Ikon from './Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+---
+<section id="layanan" class="bagian bagian--putih">
+  <div class="container">
+    <h2>Layanan kami</h2>
+    <p class="bagian__pengantar">Dari pasang baru sampai CCTV lama yang bermasalah, semuanya kami tangani di lokasi Anda.</p>
+    <ul class="daftar">
+      {bisnis.layanan.map((l) => (
+        <li class="item">
+          <span class="item__ikon"><Ikon nama={l.ikon} ukuran={28} /></span>
+          <h3>{l.judul}</h3>
+          <p>{l.deskripsi}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .daftar {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 2.5rem 2rem;
+  }
+  .item { border-top: 3px solid var(--malam); padding-top: 1.25rem; }
+  .item__ikon {
+    display: inline-grid; place-items: center;
+    width: 52px; height: 52px; margin-bottom: 1rem;
+    background: var(--kuning); color: var(--malam); border-radius: var(--r-kecil);
+  }
+  .item p { color: var(--baja); margin: 0; }
+</style>
