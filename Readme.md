@@ -81,3 +81,7 @@ src/lib/                    logika kalkulator, tautan WhatsApp, URL
 public/                     gambar, favicon
 tests/                      tes otomatis (Vitest)
 ```
+
+## Pembuat
+
+Website ini dibuat oleh **novionics.tech**.
