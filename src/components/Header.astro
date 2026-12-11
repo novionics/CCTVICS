@@ -73,9 +73,18 @@ const wa = waLink(bisnis.kontak.whatsapp, `Halo ${bisnis.nama}, saya ingin tanya
   .nav ul a:hover { color: var(--kuning); }
   .nav__wa { min-height: 40px; padding: 0.45rem 0.9rem; font-size: 0.95rem; }
 
+  /* Tanpa JS: menu tampil terbuka sebagai daftar biasa; dengan JS: jadi menu lipat. */
   @media (max-width: 960px) {
-    .menu-tombol { display: block; }
+    .header__isi { flex-wrap: wrap; }
     .nav {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      width: 100%;
+      padding-bottom: 1rem;
+    }
+    :global(.js) .menu-tombol { display: block; }
+    :global(.js) .nav {
       display: none;
       position: absolute;
       inset: 100% 0 auto 0;
@@ -86,7 +95,7 @@ const wa = waLink(bisnis.kontak.whatsapp, `Halo ${bisnis.nama}, saya ingin tanya
       background: var(--malam);
       border-bottom: 1px solid rgb(255 255 255 / 0.1);
     }
-    .nav.terbuka { display: flex; }
+    :global(.js) .nav.terbuka { display: flex; }
     .nav ul { flex-direction: column; gap: 0; }
     .nav ul a { display: block; padding: 0.8rem 0; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
     .nav__wa { margin-top: 1rem; justify-content: center; min-height: 48px; }

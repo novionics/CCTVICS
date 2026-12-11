@@ -7,6 +7,11 @@ describe('normalisasiNomor', () => {
     expect(normalisasiNomor('+62 812 0000 0000')).toBe('6281200000000');
     expect(normalisasiNomor('6281200000000')).toBe('6281200000000');
   });
+
+  it('memperbaiki +62 0812… dan nomor tanpa awalan 0', () => {
+    expect(normalisasiNomor('+62 0812-0000-0000')).toBe('6281200000000');
+    expect(normalisasiNomor('812 0000 0000')).toBe('6281200000000');
+  });
 });
 
 describe('waLink', () => {

@@ -3,7 +3,10 @@ import { formatRupiah, type HasilKalkulator, type InputKalkulator } from './kalk
 /** Ubah nomor apa pun (0812…, +62 812…, 62812…) menjadi format wa.me: 62812… */
 export function normalisasiNomor(nomor: string): string {
   const digit = nomor.replace(/\D/g, '');
-  return digit.startsWith('0') ? `62${digit.slice(1)}` : digit;
+  if (digit.startsWith('620')) return `62${digit.slice(3)}`;
+  if (digit.startsWith('0')) return `62${digit.slice(1)}`;
+  if (digit.startsWith('8')) return `62${digit}`;
+  return digit;
 }
 
 export function waLink(nomor: string, pesan: string): string {

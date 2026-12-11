@@ -24,4 +24,10 @@ describe('data bisnis.json', () => {
     expect(bisnis.kalkulator.margin).toBeGreaterThan(0);
     expect(bisnis.kalkulator.margin).toBeLessThan(1);
   });
+
+  it('selama dummy, statistik dan portofolio ditandai (contoh)', () => {
+    if (!bisnis.dummy) return;
+    for (const s of bisnis.statistik) expect(s.label).toContain('(contoh)');
+    for (const p of bisnis.portofolio) expect(p.judul).toContain('(contoh)');
+  });
 });
