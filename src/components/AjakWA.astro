@@ -1,0 +1,21 @@
+---
+import Ikon from './Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+import { waLink } from '../lib/wa';
+interface Props { topik: string }
+const { topik } = Astro.props;
+const href = waLink(bisnis.kontak.whatsapp, `Halo ${bisnis.nama}, saya membaca panduan "${topik}" dan ingin dibantu pemasangannya.`);
+---
+<aside class="ajak-wa">
+  <p><strong>Butuh dipasangkan?</strong> Tim kami bisa menyiapkannya untuk Anda di Kota Banjar dan sekitarnya.</p>
+  <a class="btn btn-wa" href={href} target="_blank" rel="noopener"><Ikon nama="wa" ukuran={20} /> Chat kami</a>
+</aside>
+<style>
+  .ajak-wa {
+    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+    background: var(--malam); color: var(--putih);
+    padding: 1.25rem 1.5rem; border-radius: var(--r-besar); margin: 2rem 0;
+    max-width: 46rem;
+  }
+  .ajak-wa p { margin: 0; flex: 1 1 18rem; }
+</style>
