@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Ikon from '../components/Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+import { url } from '../lib/url';
+import { waLink } from '../lib/wa';
+---
+<Base title={`Halaman tidak ditemukan | ${bisnis.nama}`} description="Halaman yang Anda cari tidak ada.">
+  <section class="bagian">
+    <div class="container">
+      <p class="sinyal">NO SIGNAL</p>
+      <h1>Halaman tidak ditemukan</h1>
+      <p>Alamat yang Anda buka tidak ada atau sudah dipindah. Kembali ke beranda, atau langsung tanyakan kebutuhan CCTV Anda.</p>
+      <div class="aksi">
+        <a class="btn btn-garis" href={url('/')}>Ke beranda</a>
+        <a class="btn btn-wa" href={waLink(bisnis.kontak.whatsapp, `Halo ${bisnis.nama}, saya ingin tanya soal CCTV.`)} target="_blank" rel="noopener"><Ikon nama="wa" ukuran={20} /> Chat WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .sinyal { display: inline-block; background: var(--malam); color: var(--kuning); font-weight: 800; padding: 0.3rem 0.8rem; border-radius: 4px; letter-spacing: 0.08em; }
+  .aksi { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+</style>

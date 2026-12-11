@@ -1,172 +1,87 @@
-# Server CCTV Lokal dengan Shinobi
+# Website Jasa CCTV Kota Banjar
 
-Panduan untuk mencoba menggabungkan kamera CCTV IP ke satu dashboard dan merekamnya di laptop bekas menggunakan **Ubuntu Server** dan **Shinobi**. Dashboard dibuka dari perangkat lain di jaringan lokal.
+Website company profile dan portofolio untuk usaha jasa CCTV di Kota Banjar: pemasangan, perbaikan, kustomisasi, perawatan, server rekaman hemat, dan akses pantau dari HP. Pengunjung diarahkan untuk chat WhatsApp, melihat paket harga, atau menghitung perkiraan biaya.
 
-> [!IMPORTANT]
-> Laptop yang dibahas memiliki Intel Celeron dan RAM 2 GB. Ini konfigurasi terbatas dan berada di bawah estimasi resmi Shinobi untuk beberapa kamera. Mulai dengan satu kamera, pantau penggunaan CPU/RAM, lalu tambah kamera satu per satu. Hasilnya bergantung pada model laptop, codec, resolusi, frame rate, bitrate, dan pengaturan live view.
+Dibangun dengan [Astro](https://astro.build) sebagai situs statis, sehingga ringan di HP dan bisa di-hosting gratis di GitHub Pages.
 
-## Daftar isi
+> **Penting:** Semua isi website saat ini adalah **data contoh**. Selama `"dummy": true`, website menampilkan pita kuning "Data contoh" di bagian atas. Ganti datanya sebelum website dipromosikan (lihat [Mengganti data contoh](#mengganti-data-contoh)).
 
-- [Ringkasan kebutuhan](#ringkasan-kebutuhan)
-- [Batasan dan keamanan](#batasan-dan-keamanan)
-- [1. Persiapan](#1-persiapkan-laptop-dan-media-instalasi)
-- [2. Instal Ubuntu Server](#2-instal-ubuntu-server)
-- [3. Atur laptop agar tetap menyala](#3-atur-laptop-agar-tetap-menyala-saat-ditutup)
-- [4. Instal Shinobi](#4-instal-shinobi)
-- [5. Buka dashboard](#5-buka-dashboard-shinobi)
-- [6. Tambahkan dan uji kamera](#6-tambahkan-dan-uji-kamera)
-- [7. Siapkan penyimpanan rekaman](#7-siapkan-penyimpanan-rekaman)
-- [Pemecahan masalah](#pemecahan-masalah)
-- [Referensi](#referensi)
+## Halaman
 
-## Ringkasan kebutuhan
-
-| Bagian | Saran |
+| Alamat | Isi |
 |---|---|
-| Sistem operasi | Ubuntu Server 22.04 LTS tanpa desktop, versi yang dicantumkan Shinobi sebagai telah diuji untuk penggunaan CPU |
-| Server | Laptop Intel Celeron, RAM 2 GB; uji beban sebelum digunakan terus-menerus |
-| Kamera | Kamera IP yang menyediakan ONVIF atau RTSP |
-| Jaringan | Sambungkan server ke router dengan kabel LAN bila memungkinkan |
-| Penyimpanan | Sediakan ruang rekaman terpisah; kapasitas tergantung jumlah kamera, bitrate, dan lama penyimpanan |
-| Akses dashboard | Browser HP/komputer lain yang terhubung ke jaringan lokal yang sama |
+| `/` | Beranda: hero, layanan, paket harga, kalkulator perkiraan harga, cara kerja, portofolio ringkas, klien & testimoni, tentang, FAQ, kontak |
+| `/portofolio` | Semua proyek, dengan filter Rumah / Toko / Kantor / Instansi |
+| `/panduan` | Daftar artikel panduan |
+| `/panduan/server-cctv-shinobi` | Panduan server CCTV lokal dengan Shinobi (isi README lama repositori ini) |
 
-Shinobi dipilih karena menyediakan dashboard berbasis web dan opsi perekaman tanpa meng-encode ulang stream jika kamera, codec, dan pengaturannya kompatibel. Pengaturan `copy` dapat mengurangi kerja encoding, tetapi tidak menjamin semua fungsi live view berjalan ringan.
+## Menjalankan di komputer
 
-## Batasan dan keamanan
-
-- RAM 2 GB sangat terbatas untuk server dan aplikasi NVR. Jangan menganggap laptop ini pasti mampu menangani 2–4 kamera; mulai dari satu kamera dan lakukan uji rekam serta pemutaran.
-- Jangan aktifkan analisis objek atau deteksi gerakan berbasis server sebelum memastikan laptop mampu menanganinya. Deteksi gerakan juga dapat menggunakan CPU.
-- Jika kamera menyediakan sub-stream, coba gunakan untuk live view. Gunakan stream utama untuk rekaman hanya jika performa dan kapasitas penyimpanan mencukupi.
-- Perekaman `copy` tidak sama dengan live view tanpa pemrosesan. Beban live view bergantung pada konfigurasi Shinobi, kamera, browser, dan codec.
-- Jangan membuka port dashboard ke internet atau melakukan port-forwarding untuk akses publik. Gunakan hanya di jaringan lokal, dan ganti kredensial bawaan jika ada.
-- Simpan alamat RTSP yang berisi nama pengguna atau kata sandi secara privat. Jangan unggah kredensial kamera ke README, tangkapan layar publik, atau repositori.
-- Instalasi Ubuntu dapat menghapus data pada disk yang dipilih. Cadangkan data penting sebelum melanjutkan.
-
-## 1. Persiapkan laptop dan media instalasi
-
-1. Siapkan flashdisk minimal 8 GB dan komputer lain untuk membuat media instalasi.
-2. Unduh ISO Ubuntu Server 22.04 LTS dari [halaman unduhan Ubuntu Server](https://ubuntu.com/download/server).
-3. Buat flashdisk installer, misalnya dengan Rufus di Windows.
-4. Sambungkan laptop server ke router dengan kabel LAN.
-5. Pastikan data di disk laptop sudah dicadangkan.
-
-## 2. Instal Ubuntu Server
-
-1. Nyalakan laptop dan buka menu boot (tombolnya berbeda menurut merek, umumnya F2, F12, Esc, atau Del). Pilih flashdisk.
-2. Ikuti petunjuk installer Ubuntu:
-   - Pilih bahasa dan tata letak keyboard.
-   - Pilih instalasi Ubuntu Server. Jangan pasang desktop grafis agar penggunaan sumber daya lebih rendah.
-   - Pastikan adaptor LAN tersambung dan memperoleh alamat IP melalui DHCP.
-   - Pilih disk instalasi dengan hati-hati. Opsi menggunakan seluruh disk akan menghapus isi disk tersebut.
-   - Buat nama server, nama pengguna, dan kata sandi.
-   - Pasang OpenSSH Server jika ingin mengelola server dari komputer lain.
-3. Selesaikan instalasi, reboot, lalu cabut flashdisk.
-4. Catat alamat IP yang ditampilkan. Untuk memudahkan akses jangka panjang, buat reservasi DHCP untuk laptop ini di pengaturan router.
-
-## 3. Atur laptop agar tetap menyala saat ditutup
-
-Setelah login di terminal Ubuntu, ubah pengaturan saat tutup laptop:
+Butuh [Node.js](https://nodejs.org) versi LTS terbaru.
 
 ```bash
-sudo nano /etc/systemd/logind.conf
+npm install       # sekali saja
+npm run dev       # buka http://localhost:4321/CCTVICS/
+npm test          # menjalankan tes kalkulator, tautan WhatsApp, dan data
+npm run build     # membuat versi siap online di folder dist/
+npm run preview   # melihat hasil build
 ```
 
-Cari baris `HandleLidSwitch` dan atur menjadi:
+## Mengganti data contoh
 
-```ini
-HandleLidSwitch=ignore
+Hampir semua isi website ada di **satu file**: [`src/data/bisnis.json`](src/data/bisnis.json).
+
+1. Ganti `nama`, `tagline`, `deskripsi`, `tahunBerdiri`.
+2. Ganti `kontak`:
+   - `whatsapp`: nomor WA dengan awalan `62`, tanpa spasi atau tanda `+`, misalnya `6281234567890`.
+   - `telepon`, `email`, `alamat`, `jamOperasional`.
+   - `mapsUrl`: tautan Google Maps lokasi usaha.
+   - `mapsEmbedUrl`: di Google Maps pilih **Bagikan → Sematkan peta**, lalu salin nilai `src="..."`. Kosongkan (`""`) jika tidak ingin menampilkan peta.
+3. `sosmed`: isi tautan Instagram, Facebook, atau TikTok. Yang dikosongkan tidak ditampilkan.
+4. `paket`: nama paket, isi, dan `hargaMulai` (angka tanpa titik, misalnya `2500000`). Paket dengan `"unggulan": true` diberi sorotan.
+5. `kalkulator`: harga kamera, perekam (DVR/NVR) per jumlah channel, harddisk, biaya pasang dan kabel per titik, biaya setting akses HP, serta `margin` (rentang ±, misalnya `0.15` berarti ±15%).
+6. `portofolio`: judul, kategori (`Rumah`, `Toko`, `Kantor`, atau `Instansi`), lokasi, tahun, jumlah kamera, deskripsi, dan `foto`.
+   - Simpan foto di `public/img/portofolio/`, lalu tulis path-nya seperti `/img/portofolio/nama-foto.jpg`.
+   - Ukuran yang disarankan: lebar sekitar 1200 px, rasio 6:5, dan sudah dikompres.
+7. `klien` dan `testimoni`: hanya cantumkan klien dan testimoni asli yang sudah memberi izin. Hapus semua entri yang berakhiran `(contoh)`. Logo klien boleh dikosongkan; jika dikosongkan, yang tampil adalah namanya.
+8. `faq`, `layanan`, `statistik`, `garansi`, `areaLayanan`.
+9. Setelah semua diganti, ubah `"dummy": true` menjadi `"dummy": false`. Pita kuning dan peringatan saat build akan hilang, dan website mulai boleh diindeks Google. Selama masih `true`, halaman diberi tag `noindex` agar data contoh tidak muncul di hasil pencarian.
+10. Ganti logo di `public/favicon.svg` (dipakai juga di header lewat `logo`).
+
+Jalankan `npm test`. Tes akan gagal jika, misalnya, nomor WhatsApp tidak berformat `62…` atau kategori portofolio salah ketik.
+
+Untuk menambah artikel panduan, buat file `.md` baru di `src/content/panduan/` dengan bagian pembuka (frontmatter) `judul`, `ringkasan`, dan `tanggal`, seperti pada `server-cctv-shinobi.md`.
+
+## Online di GitHub Pages
+
+Workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) otomatis menjalankan tes, membuat build, dan menerbitkan website setiap ada push ke branch `main`.
+
+1. Di GitHub, buka **Settings → Pages**, lalu pada **Source** pilih **GitHub Actions**.
+2. Ganti `USERNAME` di `site` pada [`astro.config.mjs`](astro.config.mjs) dengan nama akun GitHub Anda.
+3. Push ke `main`. Website akan tersedia di `https://USERNAME.github.io/CCTVICS/`.
+
+GitHub Pages gratis hanya untuk repositori publik (atau akun berbayar). Jangan pernah menaruh kata sandi, token, atau URL kamera klien di repositori ini.
+
+### Memakai domain sendiri
+
+Misalnya `cctvbanjar.com`:
+
+1. Di `astro.config.mjs`, ubah `site` menjadi `'https://cctvbanjar.com'` dan `base` menjadi `'/'`.
+2. Buat file `public/CNAME` yang berisi satu baris: `cctvbanjar.com`.
+3. Atur DNS domain sesuai [petunjuk custom domain GitHub Pages](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
+
+## Struktur
+
+```
+src/data/bisnis.json        semua data usaha (edit di sini)
+src/components/             bagian-bagian halaman
+src/pages/                  halaman website
+src/content/panduan/        artikel panduan (Markdown)
+src/lib/                    logika kalkulator, tautan WhatsApp, URL
+public/                     gambar, favicon
+tests/                      tes otomatis (Vitest)
 ```
 
-Jika barisnya diawali `#`, hapus tanda tersebut. Simpan dengan `Ctrl+O`, tekan `Enter`, lalu keluar dengan `Ctrl+X`. Terapkan pengaturan:
+## Pembuat
 
-```bash
-sudo systemctl restart systemd-logind
-```
-
-Uji terlebih dahulu bahwa laptop tetap aktif saat penutup ditutup. Pastikan ventilasi tidak terhalang; jangan menutup laptop jika hal itu menyebabkan panas berlebih.
-
-## 4. Instal Shinobi
-
-Ikuti petunjuk terbaru di [dokumentasi instalasi resmi Shinobi](https://docs.shinobi.video/installation/ninja-way). Dokumentasi tersebut mencantumkan Ubuntu 22.04 sebagai sistem yang telah diuji untuk penggunaan CPU.
-
-Installer resmi berjalan dengan hak akses root dan memasang perangkat lunak dari sumber. Pastikan URL yang digunakan cocok dengan dokumentasi resmi sebelum menjalankannya.
-
-```bash
-sudo su
-sh <(curl -s https://cdn.shinobi.video/installers/shinobi-install.sh)
-```
-
-Ikuti pilihan yang ditampilkan installer untuk Ubuntu. Simpan informasi akun dan port akses yang ditampilkan setelah instalasi; hindari membagikannya ke publik. Jika installer gagal, jangan mencoba perintah dari sumber lain secara acak—periksa dokumentasi dan log installer.
-
-## 5. Buka dashboard Shinobi
-
-Dari HP atau komputer yang terhubung ke jaringan lokal yang sama, buka alamat yang ditampilkan installer. Umumnya dashboard memakai port `8080`:
-
-```text
-http://ALAMAT-IP-SERVER:8080
-```
-
-Contoh jika alamat IP server adalah `192.168.1.50`:
-
-```text
-http://192.168.1.50:8080
-```
-
-Halaman pengelolaan Superuser umumnya berada di `/super`:
-
-```text
-http://ALAMAT-IP-SERVER:8080/super
-```
-
-Gunakan port dan petunjuk akun yang benar-benar diberikan oleh installer. Buat akun pemantauan tersendiri, gunakan kata sandi yang kuat, dan jangan gunakan kredensial default untuk pemakaian rutin.
-
-## 6. Tambahkan dan uji kamera
-
-1. Pastikan kamera dan server terhubung ke jaringan lokal. Aktifkan ONVIF atau RTSP di kamera jika diperlukan.
-2. Di Shinobi, gunakan pencarian ONVIF jika tersedia atau masukkan alamat stream RTSP kamera secara manual.
-3. Pilih satu kamera terlebih dahulu. Isi URL RTSP dan kredensial kamera hanya di konfigurasi lokal Shinobi.
-4. Atur mode kamera agar merekam sesuai kebutuhan. Untuk mengurangi pemrosesan di server berspesifikasi rendah:
-   - Gunakan perekaman tanpa re-encoding (`copy`) jika tersedia dan kompatibel dengan stream kamera.
-   - Hindari encoding ulang dan deteksi gerakan berbasis server selama uji awal.
-   - Coba sub-stream kamera untuk live view jika tersedia.
-5. Simpan konfigurasi, lalu uji live view, rekaman, dan pemutaran. Jalankan `top` di terminal server saat menguji untuk melihat penggunaan CPU dan RAM.
-6. Tambahkan kamera berikutnya satu per satu hanya jika server tetap stabil.
-
-Nama menu dan opsi dapat berbeda menurut versi Shinobi. Periksa [dokumentasi Shinobi](https://docs.shinobi.video/) jika label pengaturan pada instalasi Anda tidak sama. Pastikan rekaman benar-benar dapat diputar sebelum mengandalkannya.
-
-## 7. Siapkan penyimpanan rekaman
-
-Kebutuhan ruang bergantung pada bitrate tiap kamera dan lama penyimpanan yang diinginkan. Perkiraan kasar untuk bitrate konstan:
-
-```text
-GB per hari per kamera ≈ bitrate (Mbps) × 10,8
-```
-
-Contoh: stream 2 Mbps menggunakan sekitar 21,6 GB per hari atau 151,2 GB per minggu per kamera. Sediakan ruang tambahan karena bitrate dapat berubah dan file memiliki overhead.
-
-Sebelum memakai hard disk eksternal:
-
-1. Cadangkan isinya; memformat disk akan menghapus data.
-2. Pastikan disk terpasang dan dapat di-mount kembali setelah server reboot.
-3. Atur lokasi penyimpanan Shinobi ke disk tersebut sesuai dokumentasi versi yang digunakan.
-4. Uji satu rekaman, reboot server, lalu pastikan Shinobi tetap menyimpan ke lokasi yang benar.
-
-Jangan menyalin perintah format atau mount dari panduan lain sebelum memastikan nama perangkat disk dengan benar. Salah memilih disk dapat menghapus data pada disk lain.
-
-## Pemecahan masalah
-
-| Masalah | Periksa |
-|---|---|
-| Dashboard tidak bisa dibuka | Pastikan server hidup, alamat IP benar, perangkat berada di jaringan yang sama, dan gunakan port yang ditampilkan installer |
-| Kamera tidak ditemukan | Pastikan kamera dan server satu jaringan; periksa ONVIF, alamat IP kamera, serta dukungan RTSP |
-| Stream meminta login atau gagal dibuka | Periksa URL RTSP dan kredensial kamera; jangan membagikan URL yang berisi kata sandi |
-| Video tersendat atau laptop lambat | Uji satu kamera, kurangi resolusi/bitrate atau live view, gunakan sub-stream, dan hindari encoding ulang serta deteksi berbasis server |
-| Rekaman tidak muncul | Pastikan mode rekam aktif, lokasi penyimpanan tersedia, dan disk tidak penuh |
-| Laptop panas | Pastikan ventilasi terbuka dan bersihkan pendingin; hentikan pengujian jika suhu tidak aman |
-
-## Referensi
-
-- [Instalasi Shinobi — The Ninja Way](https://docs.shinobi.video/installation/ninja-way)
-- [Persyaratan instalasi Shinobi](https://docs.shinobi.video/installation)
-- [Rekomendasi perangkat keras Shinobi](https://docs.shinobi.video/installation/hardware)
-- [Unduh Ubuntu Server](https://ubuntu.com/download/server)
+Website ini dibuat oleh **novionics.tech**.

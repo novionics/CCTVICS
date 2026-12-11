@@ -1,0 +1,21 @@
+---
+import KartuProyek from './KartuProyek.astro';
+import { bisnis } from '../lib/bisnis';
+import { url } from '../lib/url';
+const proyek = bisnis.portofolio.slice(0, 6);
+---
+{proyek.length > 0 && (
+  <section id="portofolio" class="bagian">
+    <div class="container">
+      <h2>Hasil pekerjaan kami</h2>
+      <p class="bagian__pengantar">Sebagian pemasangan di rumah, toko, kantor, dan instansi di Kota Banjar dan sekitarnya.</p>
+      <div class="grid-proyek">
+        {proyek.map((p) => <KartuProyek proyek={p} />)}
+      </div>
+      <p class="semua"><a class="btn btn-garis" href={url('/portofolio')}>Lihat semua portofolio</a></p>
+    </div>
+  </section>
+)}
+<style>
+  .semua { margin: 2rem 0 0; }
+</style>

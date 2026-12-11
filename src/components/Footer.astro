@@ -1,0 +1,53 @@
+---
+import Ikon from './Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+import { url } from '../lib/url';
+
+const sosmed = (Object.entries(bisnis.sosmed) as [string, string][]).filter(([, href]) => href.trim() !== '');
+const tahun = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="footer__nama">{bisnis.nama}</p>
+      <p>{bisnis.tagline}</p>
+      {sosmed.length > 0 && (
+        <ul class="sosmed">
+          {sosmed.map(([nama, href]) => (
+            <li><a href={href} target="_blank" rel="noopener" aria-label={nama}><Ikon nama={nama} /></a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+    <div>
+      <p class="footer__judul">Kontak</p>
+      <p>{bisnis.kontak.alamat}<br />{bisnis.kontak.jamOperasional}<br />
+        <a href={`tel:${bisnis.kontak.telepon}`}>{bisnis.kontak.telepon}</a></p>
+    </div>
+    <div>
+      <p class="footer__judul">Area layanan</p>
+      <p>{bisnis.areaLayanan.join(', ')}</p>
+    </div>
+    <div>
+      <p class="footer__judul">Halaman</p>
+      <ul class="tautan">
+        <li><a href={url('/portofolio')}>Portofolio</a></li>
+        <li><a href={url('/panduan')}>Panduan CCTV</a></li>
+        <li><a href={url('/#faq')}>Pertanyaan umum</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bawah"><span>© {tahun} {bisnis.nama}</span><span>Website dibuat oleh novionics.tech</span></div>
+</footer>
+<style>
+  .footer { background: #0e182d; color: #b8c3d6; padding: 3.5rem 0 5.5rem; font-size: 0.95rem; }
+  .footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; }
+  .footer__nama { color: var(--putih); font-weight: 800; font-stretch: 112%; font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .footer__judul { color: var(--putih); font-weight: 700; margin-bottom: 0.5rem; }
+  .footer a { color: #d5ddea; }
+  .sosmed, .tautan { list-style: none; padding: 0; margin: 0; }
+  .sosmed { display: flex; gap: 0.75rem; }
+  .sosmed a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / 0.08); }
+  .tautan li { margin-bottom: 0.35rem; }
+  .footer__bawah { border-top: 1px solid rgb(255 255 255 / 0.08); margin-top: 2.5rem; padding-top: 1.25rem; font-size: 0.875rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+</style>

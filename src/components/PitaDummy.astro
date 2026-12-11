@@ -1,0 +1,19 @@
+---
+import { bisnis } from '../lib/bisnis';
+---
+{bisnis.dummy && (
+  <div class="pita" role="note">
+    Data contoh, belum data asli. Ganti isi <code>src/data/bisnis.json</code> lalu set <code>"dummy": false</code>.
+  </div>
+)}
+<style>
+  .pita {
+    background: var(--kuning);
+    color: var(--malam);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0.4rem 1rem;
+  }
+  code { font-size: 0.85em; background: rgb(0 0 0 / 0.08); padding: 0 0.25em; border-radius: 3px; }
+</style>

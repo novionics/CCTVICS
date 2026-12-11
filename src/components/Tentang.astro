@@ -1,0 +1,36 @@
+---
+import { bisnis } from '../lib/bisnis';
+const tahun = new Date().getFullYear() - bisnis.tahunBerdiri;
+---
+<section id="tentang" class="bagian bagian--gelap">
+  <div class="container tentang">
+    <div>
+      <h2>Tentang {bisnis.nama}</h2>
+      <p>{bisnis.deskripsi}</p>
+      <p>Berdiri sejak {bisnis.tahunBerdiri}, sudah {tahun} tahun melayani pemasangan dan perawatan CCTV.</p>
+      <h3 class="area-judul">Area layanan</h3>
+      <ul class="area">
+        {bisnis.areaLayanan.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+    {bisnis.statistik.length > 0 && (
+      <dl class="statistik">
+        {bisnis.statistik.map((s) => (
+          <div><dt>{s.label}</dt><dd>{s.angka}</dd></div>
+        ))}
+      </dl>
+    )}
+  </div>
+</section>
+<style>
+  .tentang { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .tentang p { color: #d5ddea; }
+  .area-judul { margin-top: 2rem; }
+  .area { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .area li { border: 1px solid rgb(255 255 255 / 0.25); border-radius: 999px; padding: 0.25rem 0.85rem; font-size: 0.95rem; }
+  .statistik { margin: 0; display: grid; gap: 1rem; }
+  .statistik div { display: flex; flex-direction: column-reverse; border-left: 4px solid var(--kuning); padding-left: 1rem; }
+  .statistik dd { margin: 0; font-size: 2.5rem; font-weight: 800; font-stretch: 112%; color: var(--kuning); line-height: 1.1; }
+  .statistik dt { color: #d5ddea; }
+  @media (max-width: 860px) { .tentang { grid-template-columns: 1fr; } }
+</style>

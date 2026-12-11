@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import KartuProyek from '../components/KartuProyek.astro';
+import Ikon from '../components/Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+import { waLink } from '../lib/wa';
+
+const kategori = ['Rumah', 'Toko', 'Kantor', 'Instansi'].filter((k) => bisnis.portofolio.some((p) => p.kategori === k));
+const wa = waLink(bisnis.kontak.whatsapp, `Halo ${bisnis.nama}, saya lihat portofolio di website dan ingin konsultasi CCTV.`);
+---
+<Base
+  title={`Portofolio Pemasangan CCTV Banjar | ${bisnis.nama}`}
+  description={`Daftar proyek pemasangan CCTV ${bisnis.nama} untuk rumah, toko, kantor, dan instansi di Kota Banjar dan sekitarnya.`}
+>
+  <section class="bagian">
+    <div class="container">
+      <h1>Portofolio</h1>
+      <p class="bagian__pengantar">{bisnis.portofolio.length} proyek pemasangan, perbaikan, dan upgrade CCTV di Kota Banjar dan sekitarnya.</p>
+
+      {kategori.length > 1 && (
+        <div class="filter" role="group" aria-label="Saring berdasarkan kategori" data-filter hidden>
+          <button type="button" aria-pressed="true" data-kategori="">Semua</button>
+          {kategori.map((k) => <button type="button" aria-pressed="false" data-kategori={k}>{k}</button>)}
+        </div>
+      )}
+
+      {bisnis.portofolio.length > 0 ? (
+        <div class="grid-proyek" data-daftar>
+          {bisnis.portofolio.map((p) => <KartuProyek proyek={p} />)}
+        </div>
+      ) : (
+        <p>Portofolio segera hadir.</p>
+      )}
+
+      <div class="ajak">
+        <h2>Ingin hasil serupa di tempat Anda?</h2>
+        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Ikon nama="wa" ukuran={22} /> Konsultasi via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-filter]');
+  const kartu = document.querySelectorAll<HTMLElement>('[data-daftar] [data-kategori]');
+  if (filter) {
+    filter.hidden = false; // tampilkan filter hanya jika JS berjalan
+    filter.addEventListener('click', (e) => {
+      const tombol = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-kategori]');
+      if (!tombol) return;
+      const pilih = tombol.dataset.kategori ?? '';
+      filter.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === tombol)));
+      kartu.forEach((k) => { k.hidden = pilih !== '' && k.dataset.kategori !== pilih; });
+    });
+  }
+</script>
+
+<style>
+  .filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .filter[hidden] { display: none; }
+  .filter button {
+    min-height: 44px; padding: 0.4rem 1.1rem;
+    border: 2px solid var(--malam); border-radius: 999px;
+    background: transparent; color: var(--malam);
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .filter button[aria-pressed='true'] { background: var(--malam); color: var(--kuning); }
+  .ajak { margin-top: 4rem; padding: 2rem; background: var(--malam); color: var(--putih); border-radius: var(--r-besar); }
+  .ajak h2 { font-size: 1.6rem; }
+</style>

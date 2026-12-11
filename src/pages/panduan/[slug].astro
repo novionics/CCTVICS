@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AjakWA from '../../components/AjakWA.astro';
+import { bisnis } from '../../lib/bisnis';
+import { url } from '../../lib/url';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const daftar = await getCollection('panduan');
+  return daftar.map((entri) => ({ params: { slug: entri.id }, props: { entri } }));
+}
+
+const { entri } = Astro.props;
+const { Content } = await render(entri);
+const tanggal = entri.data.tanggal.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={`${entri.data.judul} | Panduan ${bisnis.nama}`} description={entri.data.ringkasan}>
+  <article class="bagian">
+    <div class="container">
+      <p class="jejak"><a href={url('/panduan')}>Panduan</a></p>
+      <h1>{entri.data.judul}</h1>
+      <p class="tanggal">Diperbarui {tanggal}</p>
+      <AjakWA topik={entri.data.judul} />
+      <div class="prose">
+        <Content />
+      </div>
+      <AjakWA topik={entri.data.judul} />
+    </div>
+  </article>
+</Base>
+<style>
+  .jejak { margin-bottom: 0.5rem; }
+  .jejak a { color: var(--baja); }
+  h1 { max-width: 20ch; }
+  .tanggal { color: var(--baja); }
+</style>

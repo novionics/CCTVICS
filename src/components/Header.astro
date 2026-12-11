@@ -1,0 +1,103 @@
+---
+import Ikon from './Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+import { url } from '../lib/url';
+import { waLink } from '../lib/wa';
+
+const nav = [
+  ['Layanan', '/#layanan'],
+  ['Harga', '/#harga'],
+  ['Portofolio', '/portofolio'],
+  ['Panduan', '/panduan'],
+  ['Tentang', '/#tentang'],
+  ['Kontak', '/#kontak'],
+];
+const wa = waLink(bisnis.kontak.whatsapp, `Halo ${bisnis.nama}, saya ingin tanya soal CCTV.`);
+---
+<header class="header">
+  <div class="container header__isi">
+    <a class="merek" href={url('/')}>
+      <img src={url(bisnis.logo)} alt="" width="36" height="36" />
+      <span>{bisnis.nama}</span>
+    </a>
+    <button class="menu-tombol" type="button" aria-expanded="false" aria-controls="nav-utama">
+      <Ikon nama="menu" />
+      <span class="sr-only">Buka menu</span>
+    </button>
+    <nav id="nav-utama" class="nav" aria-label="Utama">
+      <ul>
+        {nav.map(([label, href]) => <li><a href={url(href)}>{label}</a></li>)}
+      </ul>
+      <a class="btn btn-wa nav__wa" href={wa} target="_blank" rel="noopener">
+        <Ikon nama="wa" ukuran={20} /> Chat WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const tombol = document.querySelector<HTMLButtonElement>('.menu-tombol');
+  const nav = document.getElementById('nav-utama');
+  tombol?.addEventListener('click', () => {
+    const buka = tombol.getAttribute('aria-expanded') !== 'true';
+    tombol.setAttribute('aria-expanded', String(buka));
+    nav?.classList.toggle('terbuka', buka);
+  });
+  nav?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) {
+      tombol?.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('terbuka');
+    }
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--malam);
+    color: var(--putih);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .header__isi { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+  .merek { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-stretch: 112%; text-decoration: none; font-size: 1.05rem; }
+  .merek img { border-radius: 8px; }
+  .menu-tombol {
+    display: none;
+    background: none; border: 0; color: inherit; padding: 0.5rem; cursor: pointer;
+  }
+  .nav { display: flex; align-items: center; gap: 1.5rem; }
+  .nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; font-weight: 500; color: #d5ddea; }
+  .nav ul a:hover { color: var(--kuning); }
+  .nav__wa { min-height: 40px; padding: 0.45rem 0.9rem; font-size: 0.95rem; }
+
+  /* Tanpa JS: menu tampil terbuka sebagai daftar biasa; dengan JS: jadi menu lipat. */
+  @media (max-width: 960px) {
+    .header__isi { flex-wrap: wrap; }
+    .nav {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      width: 100%;
+      padding-bottom: 1rem;
+    }
+    :global(.js) .menu-tombol { display: block; }
+    :global(.js) .nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0.5rem 1.25rem 1.25rem;
+      background: var(--malam);
+      border-bottom: 1px solid rgb(255 255 255 / 0.1);
+    }
+    :global(.js) .nav.terbuka { display: flex; }
+    .nav ul { flex-direction: column; gap: 0; }
+    .nav ul a { display: block; padding: 0.8rem 0; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+    .nav__wa { margin-top: 1rem; justify-content: center; min-height: 48px; }
+  }
+</style>

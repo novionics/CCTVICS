@@ -1,0 +1,284 @@
+{
+  "dummy": true,
+  "nama": "Banjar CCTV (DUMMY)",
+  "tagline": "Pasang, perbaiki, dan rawat CCTV di Kota Banjar",
+  "deskripsi": "Kami teknisi CCTV lokal Kota Banjar yang menangani pemasangan, perbaikan, upgrade, dan perawatan CCTV untuk rumah, toko, kantor, dan instansi. Setiap pemasangan diawali survei gratis, dikerjakan rapi, dan diserahterimakan lengkap dengan akses pantau dari HP.",
+  "tahunBerdiri": 2019,
+  "logo": "/favicon.svg",
+  "kontak": {
+    "whatsapp": "6281200000000",
+    "telepon": "081200000000",
+    "email": "halo@example.com",
+    "alamat": "Jl. Contoh No. 1, Kec. Banjar, Kota Banjar, Jawa Barat",
+    "jamOperasional": "Senin–Sabtu, 08.00–17.00 WIB",
+    "mapsUrl": "https://maps.google.com/?q=Kota+Banjar",
+    "mapsEmbedUrl": "https://maps.google.com/maps?q=Kota%20Banjar&z=13&output=embed"
+  },
+  "sosmed": {
+    "instagram": "https://instagram.com/example",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "areaLayanan": [
+    "Kota Banjar",
+    "Purwaharja",
+    "Pataruman",
+    "Langensari",
+    "Ciamis",
+    "Pangandaran",
+    "Cilacap bagian barat"
+  ],
+  "garansi": "Garansi pemasangan 6 bulan",
+  "statistik": [
+    {
+      "angka": "150+",
+      "label": "Titik kamera terpasang (contoh)"
+    },
+    {
+      "angka": "6+",
+      "label": "Tahun pengalaman (contoh)"
+    },
+    {
+      "angka": "24 jam",
+      "label": "Respons keluhan (contoh)"
+    }
+  ],
+  "layanan": [
+    {
+      "judul": "Pemasangan CCTV",
+      "deskripsi": "Pasang CCTV analog maupun IP untuk rumah, toko, dan kantor. Kabel rapi, titik kamera sesuai hasil survei.",
+      "ikon": "pasang"
+    },
+    {
+      "judul": "Perbaikan & Servis",
+      "deskripsi": "Gambar hilang, kamera mati, DVR error, rekaman tidak tersimpan? Kami cek dan perbaiki di lokasi.",
+      "ikon": "perbaikan"
+    },
+    {
+      "judul": "Kustomisasi & Upgrade",
+      "deskripsi": "Tambah kamera, ganti ke resolusi lebih tinggi, perbesar penyimpanan, atau pindah titik kamera.",
+      "ikon": "kustom"
+    },
+    {
+      "judul": "Perawatan Berkala",
+      "deskripsi": "Pembersihan lensa, pengecekan kabel, harddisk, dan rekaman secara rutin agar CCTV selalu siap.",
+      "ikon": "perawatan"
+    },
+    {
+      "judul": "Server Rekaman Hemat",
+      "deskripsi": "Server rekaman (NVR) dari laptop atau PC bekas dengan Shinobi, cocok untuk banyak kamera IP dengan biaya rendah.",
+      "ikon": "server"
+    },
+    {
+      "judul": "Pantau dari HP",
+      "deskripsi": "Setting akses jarak jauh yang aman supaya CCTV bisa dilihat dari HP di mana saja.",
+      "ikon": "hp"
+    }
+  ],
+  "paket": [
+    {
+      "nama": "Rumah",
+      "untuk": "Rumah tinggal & kos",
+      "hargaMulai": 2500000,
+      "isi": [
+        "2 kamera 2MP (Full HD)",
+        "DVR 4 channel",
+        "Harddisk 500GB",
+        "Kabel hingga 40 meter",
+        "Akses pantau dari HP"
+      ],
+      "unggulan": false
+    },
+    {
+      "nama": "Toko & Usaha",
+      "untuk": "Toko, warung, gudang kecil",
+      "hargaMulai": 4500000,
+      "isi": [
+        "4 kamera 2MP (Full HD)",
+        "DVR 4 channel",
+        "Harddisk 1TB",
+        "Kabel hingga 80 meter",
+        "Akses pantau dari HP",
+        "Garansi 6 bulan"
+      ],
+      "unggulan": true
+    },
+    {
+      "nama": "Kantor & Instansi",
+      "untuk": "Kantor, sekolah, instansi",
+      "hargaMulai": 9000000,
+      "isi": [
+        "8 kamera IP 4MP",
+        "NVR 8 channel",
+        "Harddisk 2TB",
+        "Instalasi jaringan rapi",
+        "Akun pengguna terpisah per bagian",
+        "Laporan serah terima"
+      ],
+      "unggulan": false
+    }
+  ],
+  "kalkulator": {
+    "hargaKamera": {
+      "analog": 250000,
+      "ip": 450000
+    },
+    "biayaPasangPerTitik": 150000,
+    "kabelPerTitik": 100000,
+    "hargaPerekam": {
+      "analog": {
+        "4": 600000,
+        "8": 1000000,
+        "16": 1800000
+      },
+      "ip": {
+        "4": 1000000,
+        "8": 1600000,
+        "16": 2800000
+      }
+    },
+    "hargaHdd": {
+      "500GB": 450000,
+      "1TB": 700000,
+      "2TB": 1000000
+    },
+    "biayaAksesHp": 150000,
+    "margin": 0.15,
+    "maksKamera": 16
+  },
+  "portofolio": [
+    {
+      "judul": "Rumah Tinggal 2 Lantai (contoh)",
+      "kategori": "Rumah",
+      "lokasi": "Kec. Banjar",
+      "tahun": 2025,
+      "jumlahKamera": 4,
+      "deskripsi": "4 kamera analog Full HD untuk teras, garasi, dan pintu belakang, dipantau dari HP pemilik.",
+      "foto": "/img/portofolio/placeholder-rumah.svg"
+    },
+    {
+      "judul": "Toko Kelontong (contoh)",
+      "kategori": "Toko",
+      "lokasi": "Kec. Pataruman",
+      "tahun": 2025,
+      "jumlahKamera": 3,
+      "deskripsi": "Kamera mengarah ke kasir dan rak, rekaman 2 minggu.",
+      "foto": "/img/portofolio/placeholder-toko.svg"
+    },
+    {
+      "judul": "Kantor Koperasi (contoh)",
+      "kategori": "Kantor",
+      "lokasi": "Kec. Purwaharja",
+      "tahun": 2024,
+      "jumlahKamera": 8,
+      "deskripsi": "8 kamera IP dengan NVR, akun terpisah untuk pimpinan dan staf.",
+      "foto": "/img/portofolio/placeholder-kantor.svg"
+    },
+    {
+      "judul": "Sekolah Dasar (contoh)",
+      "kategori": "Instansi",
+      "lokasi": "Kec. Langensari",
+      "tahun": 2024,
+      "jumlahKamera": 12,
+      "deskripsi": "Pengawasan gerbang, lorong kelas, dan halaman, server rekaman hemat berbasis PC bekas.",
+      "foto": "/img/portofolio/placeholder-instansi.svg"
+    },
+    {
+      "judul": "Rumah Kos 10 Kamar (contoh)",
+      "kategori": "Rumah",
+      "lokasi": "Kec. Pataruman",
+      "tahun": 2023,
+      "jumlahKamera": 5,
+      "deskripsi": "Kamera lorong dan parkir motor, pemilik memantau dari luar kota.",
+      "foto": "/img/portofolio/placeholder-rumah.svg"
+    },
+    {
+      "judul": "Bengkel Motor (contoh)",
+      "kategori": "Toko",
+      "lokasi": "Kec. Banjar",
+      "tahun": 2023,
+      "jumlahKamera": 4,
+      "deskripsi": "Upgrade dari 2 ke 4 kamera dan penggantian harddisk rusak.",
+      "foto": "/img/portofolio/placeholder-toko.svg"
+    },
+    {
+      "judul": "Kantor Desa (contoh)",
+      "kategori": "Instansi",
+      "lokasi": "Kec. Purwaharja",
+      "tahun": 2022,
+      "jumlahKamera": 6,
+      "deskripsi": "Pemasangan dan perawatan berkala tiap 3 bulan.",
+      "foto": "/img/portofolio/placeholder-instansi.svg"
+    },
+    {
+      "judul": "Gudang Distributor (contoh)",
+      "kategori": "Kantor",
+      "lokasi": "Kec. Langensari",
+      "tahun": 2022,
+      "jumlahKamera": 10,
+      "deskripsi": "Kamera IP untuk area bongkar muat dengan rekaman 30 hari.",
+      "foto": "/img/portofolio/placeholder-kantor.svg"
+    }
+  ],
+  "klien": [
+    {
+      "nama": "Koperasi Sejahtera (contoh)",
+      "logo": ""
+    },
+    {
+      "nama": "SD Negeri Contoh (contoh)",
+      "logo": ""
+    },
+    {
+      "nama": "Kantor Desa Contoh (contoh)",
+      "logo": ""
+    },
+    {
+      "nama": "Toko Makmur (contoh)",
+      "logo": ""
+    }
+  ],
+  "testimoni": [
+    {
+      "nama": "Bapak A (contoh)",
+      "peran": "Pemilik toko, Pataruman",
+      "isi": "Pemasangannya rapi dan cepat. Sekarang toko bisa saya pantau dari HP waktu di rumah."
+    },
+    {
+      "nama": "Ibu B (contoh)",
+      "peran": "Pemilik rumah kos",
+      "isi": "Dijelaskan dulu kebutuhan kameranya, harganya sesuai perkiraan di awal."
+    },
+    {
+      "nama": "Bapak C (contoh)",
+      "peran": "Kepala sekolah",
+      "isi": "Perawatan rutinnya membantu, rekaman selalu bisa diputar saat dibutuhkan."
+    }
+  ],
+  "faq": [
+    {
+      "tanya": "Apakah survei lokasi berbayar?",
+      "jawab": "Tidak. Survei lokasi di Kota Banjar dan sekitarnya gratis, sekaligus menentukan titik kamera dan harga final."
+    },
+    {
+      "tanya": "Berapa lama pemasangan?",
+      "jawab": "Umumnya 1 hari untuk 2–4 kamera. Proyek kantor atau instansi disesuaikan dengan jumlah titik."
+    },
+    {
+      "tanya": "Apakah bisa dipantau dari HP?",
+      "jawab": "Bisa. Kami setting aplikasi pemantau di HP Anda dan memastikan aksesnya aman."
+    },
+    {
+      "tanya": "Rekaman bisa disimpan berapa lama?",
+      "jawab": "Tergantung jumlah kamera, resolusi, dan kapasitas harddisk. Kami bantu hitung sesuai kebutuhan, misalnya 1–4 minggu."
+    },
+    {
+      "tanya": "Melayani perbaikan CCTV yang dipasang pihak lain?",
+      "jawab": "Ya. Kami cek dulu kondisi kamera, kabel, dan perekamnya, lalu memberi perkiraan biaya sebelum dikerjakan."
+    },
+    {
+      "tanya": "Apa beda kamera analog dan IP?",
+      "jawab": "Analog lebih ekonomis dan cocok untuk rumah/toko. IP memberi gambar lebih tajam dan fleksibel untuk jaringan kantor atau instansi."
+    }
+  ]
+}

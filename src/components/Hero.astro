@@ -1,0 +1,127 @@
+---
+import Ikon from './Ikon.astro';
+import { bisnis } from '../lib/bisnis';
+import { formatRupiah } from '../lib/kalkulator';
+import { url } from '../lib/url';
+import { waLink } from '../lib/wa';
+
+const hargaMulai = Math.min(...bisnis.paket.map((p) => p.hargaMulai));
+const wa = waLink(bisnis.kontak.whatsapp, `Halo ${bisnis.nama}, saya ingin pasang CCTV. Bisa survei lokasi?`);
+
+// Adegan garis sederhana untuk tiap layar kamera (viewBox 160x90).
+const kamera = [
+  { label: 'CAM 01 Teras rumah', adegan: '<path d="M0 70h160"/><path d="M20 70V35l35-20 35 20v35"/><rect x="45" y="45" width="20" height="25"/><path d="M105 70V50h40v20"/><circle cx="125" cy="58" r="3"/>' },
+  { label: 'CAM 02 Kasir toko', adegan: '<path d="M0 72h160"/><rect x="25" y="45" width="60" height="27"/><rect x="40" y="30" width="22" height="15"/><path d="M100 20v52M100 32h45M100 46h45M100 60h45M145 20v52"/>' },
+  { label: 'CAM 03 Gerbang', adegan: '<path d="M0 74h160"/><path d="M30 74V25M130 74V25"/><path d="M30 30h100M30 40h100"/><path d="M42 40v34M54 40v34M66 40v34M78 40v34M90 40v34M102 40v34M114 40v34"/>' },
+  { label: 'CAM 04 Parkir motor', adegan: '<path d="M0 74h160"/><circle cx="40" cy="64" r="9"/><circle cx="80" cy="64" r="9"/><path d="M40 64l12-18h16l12 18M58 46l-4-8h-6"/><path d="M110 74V40h40v34"/>' },
+];
+---
+<section class="hero">
+  <div class="container hero__isi">
+    <div class="hero__teks">
+      <h1>Pasang CCTV di Kota Banjar, bisa dipantau dari HP</h1>
+      <p class="hero__sub">
+        Teknisi lokal untuk rumah, toko, kantor, dan instansi. Survei gratis, pemasangan rapi, harga jelas di awal.
+      </p>
+      <p class="hero__harga">Mulai <strong>{formatRupiah(hargaMulai)}</strong> sudah termasuk pemasangan</p>
+      <div class="hero__aksi">
+        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Ikon nama="wa" ukuran={22} /> Chat WhatsApp</a>
+        <a class="btn btn-garis" href={url('/#harga')}>Lihat paket harga</a>
+      </div>
+      <ul class="hero__poin">
+        <li><Ikon nama="centang" ukuran={20} /> Survei lokasi gratis</li>
+        <li><Ikon nama="centang" ukuran={20} /> {bisnis.garansi}</li>
+        <li><Ikon nama="centang" ukuran={20} /> Melayani {bisnis.areaLayanan.slice(0, 3).join(', ')} dan sekitarnya</li>
+      </ul>
+    </div>
+
+    <figure class="monitor" aria-label="Ilustrasi tampilan monitor CCTV empat kamera">
+      <div class="monitor__osd">
+        <span class="rec"><span class="rec__titik"></span>REC</span>
+        <time class="jam-osd" data-jam>--/--/---- --:--:--</time>
+      </div>
+      <div class="monitor__grid">
+        {kamera.map((k) => (
+          <div class="layar">
+            <svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" set:html={k.adegan} />
+            <span class="layar__label">{k.label}</span>
+          </div>
+        ))}
+      </div>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-jam]');
+  const dua = (n: number) => String(n).padStart(2, '0');
+  const tick = () => {
+    if (!el) return;
+    const d = new Date();
+    el.textContent = `${dua(d.getDate())}/${dua(d.getMonth() + 1)}/${d.getFullYear()} ${dua(d.getHours())}:${dua(d.getMinutes())}:${dua(d.getSeconds())}`;
+  };
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(ellipse at 85% 30%, rgb(242 183 5 / 0.08), transparent 55%),
+      var(--malam);
+    color: var(--putih);
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 8vw, 6rem);
+    overflow: hidden;
+  }
+  .hero__isi { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .hero__sub { font-size: 1.2rem; color: #c9d3e3; }
+  .hero__harga { font-size: 1.1rem; color: #c9d3e3; }
+  .hero__harga strong { color: var(--kuning); font-size: 1.45rem; font-stretch: 112%; }
+  .hero__aksi { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0; }
+  .hero__poin { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; color: #d5ddea; }
+  .hero__poin li { display: flex; gap: 0.5rem; align-items: center; }
+  .hero__poin :global(svg) { color: var(--kuning); flex: none; }
+
+  .monitor {
+    margin: 0;
+    background: #0a1222;
+    border: 10px solid #26365a;
+    border-radius: var(--r-besar);
+    padding: 0.6rem;
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+    rotate: 1.5deg;
+  }
+  .monitor__osd {
+    display: flex; justify-content: space-between; align-items: center;
+    color: #e8edf5; font-size: 0.8rem; font-variant-numeric: tabular-nums;
+    padding: 0.1rem 0.25rem 0.5rem; letter-spacing: 0.04em;
+  }
+  .rec { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: var(--merah-rec); }
+  .rec__titik { width: 9px; height: 9px; border-radius: 50%; background: var(--merah-rec); animation: kedip 1.2s steps(2, start) infinite; }
+  @keyframes kedip { to { visibility: hidden; } }
+  .monitor__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .layar {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(180deg, #1a2a44, #0f1b30);
+    color: #7f93b5;
+    overflow: hidden;
+  }
+  .layar svg { width: 100%; height: 100%; }
+  .layar::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px);
+    pointer-events: none;
+  }
+  .layar__label {
+    position: absolute; left: 6px; top: 4px;
+    font-size: 0.68rem; color: #e8edf5; font-weight: 600;
+    text-shadow: 0 1px 2px #000;
+  }
+
+  @media (max-width: 860px) {
+    .hero__isi { grid-template-columns: 1fr; }
+    .monitor { rotate: 0deg; }
+  }
+</style>

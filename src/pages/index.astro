@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Layanan from '../components/Layanan.astro';
+import Paket from '../components/Paket.astro';
+import Kalkulator from '../components/Kalkulator.astro';
+import CaraKerja from '../components/CaraKerja.astro';
+import PortofolioRingkas from '../components/PortofolioRingkas.astro';
+import Klien from '../components/Klien.astro';
+import Tentang from '../components/Tentang.astro';
+import FAQ from '../components/FAQ.astro';
+import Kontak from '../components/Kontak.astro';
+import { bisnis } from '../lib/bisnis';
+---
+<Base
+  beranda
+  title={`Jasa Pasang CCTV Banjar | ${bisnis.nama}`}
+  description={`Jasa pasang, perbaikan, dan perawatan CCTV di Kota Banjar dan sekitarnya. Survei gratis, bisa dipantau dari HP. ${bisnis.garansi}.`}
+>
+  <Hero />
+  <Layanan />
+  <Paket />
+  <Kalkulator />
+  <CaraKerja />
+  <PortofolioRingkas />
+  <Klien />
+  <Tentang />
+  <FAQ />
+  <Kontak />
+</Base>

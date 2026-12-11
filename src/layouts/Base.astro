@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import PitaDummy from '../components/PitaDummy.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import TombolWA from '../components/TombolWA.astro';
+import SEO from '../components/SEO.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  beranda?: boolean;
+}
+const { title, description, beranda = false } = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#14213d" />
+    <SEO title={title} description={description} beranda={beranda} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="sr-only lewati" href="#isi">Langsung ke isi</a>
+    <PitaDummy />
+    <Header />
+    <main id="isi">
+      <slot />
+    </main>
+    <Footer />
+    <TombolWA />
+  </body>
+</html>

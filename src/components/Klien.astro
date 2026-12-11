@@ -1,0 +1,44 @@
+---
+import { bisnis } from '../lib/bisnis';
+import { url } from '../lib/url';
+---
+{(bisnis.klien.length > 0 || bisnis.testimoni.length > 0) && (
+  <section class="bagian bagian--putih" aria-labelledby="judul-klien">
+    <div class="container">
+      <h2 id="judul-klien">Dipercaya warga dan instansi</h2>
+      {bisnis.klien.length > 0 && (
+        <ul class="klien">
+          {bisnis.klien.map((k) => (
+            <li>{k.logo ? <img src={url(k.logo)} alt={k.nama} height="48" loading="lazy" /> : k.nama}</li>
+          ))}
+        </ul>
+      )}
+      {bisnis.testimoni.length > 0 && (
+        <div class="testimoni">
+          {bisnis.testimoni.map((t) => (
+            <figure>
+              <blockquote>“{t.isi}”</blockquote>
+              <figcaption><strong>{t.nama}</strong><span>{t.peran}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+<style>
+  .klien {
+    list-style: none; padding: 0; margin: 1.5rem 0 3rem;
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+  }
+  .klien li {
+    border: 2px solid var(--garis); border-radius: var(--r-kecil);
+    padding: 0.6rem 1rem; font-weight: 700; color: var(--baja);
+    display: flex; align-items: center;
+  }
+  .testimoni { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .testimoni figure { margin: 0; padding-left: 1.25rem; border-left: 4px solid var(--kuning); }
+  .testimoni blockquote { margin: 0 0 1rem; font-size: 1.1rem; }
+  .testimoni figcaption { display: grid; color: var(--baja); font-size: 0.95rem; }
+  .testimoni strong { color: var(--tinta); }
+</style>

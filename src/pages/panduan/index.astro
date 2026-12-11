@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { bisnis } from '../../lib/bisnis';
+import { url } from '../../lib/url';
+
+const daftar = (await getCollection('panduan')).sort((a, b) => b.data.tanggal.valueOf() - a.data.tanggal.valueOf());
+---
+<Base
+  title={`Panduan CCTV | ${bisnis.nama}`}
+  description={`Panduan dan tips CCTV dari ${bisnis.nama}: server rekaman, akses dari HP, dan perawatan.`}
+>
+  <section class="bagian">
+    <div class="container">
+      <h1>Panduan CCTV</h1>
+      <p class="bagian__pengantar">Catatan teknis dari pekerjaan kami di lapangan, untuk Anda yang ingin memahami atau mencoba sendiri.</p>
+      <ul class="daftar">
+        {daftar.map((p) => (
+          <li>
+            <h2><a href={url(`/panduan/${p.id}`)}>{p.data.judul}</a></h2>
+            <p>{p.data.ringkasan}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .daftar { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+  .daftar li { background: var(--putih); border: 1px solid var(--garis); border-left: 5px solid var(--kuning); border-radius: var(--r-kecil); padding: 1.5rem; }
+  .daftar h2 { font-size: 1.4rem; }
+  .daftar a { text-decoration: none; }
+  .daftar a:hover { text-decoration: underline; }
+  .daftar p { margin: 0; color: var(--baja); }
+</style>
