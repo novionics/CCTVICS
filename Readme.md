@@ -52,15 +52,69 @@ Jalankan `npm test`. Tes akan gagal jika, misalnya, nomor WhatsApp tidak berform
 
 Untuk menambah artikel panduan, buat file `.md` baru di `src/content/panduan/` dengan bagian pembuka (frontmatter) `judul`, `ringkasan`, dan `tanggal`, seperti pada `server-cctv-shinobi.md`.
 
-## Online di GitHub Pages
+## Tutorial hosting di GitHub Pages
 
-Workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) otomatis menjalankan tes, membuat build, dan menerbitkan website setiap ada push ke branch `main`.
+GitHub Pages menerbitkan hasil build statis Astro. Workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) akan menjalankan tes, membuat folder `dist/`, lalu menerbitkannya setiap ada push ke branch `main`.
 
-1. Di GitHub, buka **Settings → Pages**, lalu pada **Source** pilih **GitHub Actions**.
-2. Ganti `USERNAME` di `site` pada [`astro.config.mjs`](astro.config.mjs) dengan nama akun GitHub Anda.
-3. Push ke `main`. Website akan tersedia di `https://USERNAME.github.io/CCTVICS/`.
+### 1. Siapkan repository
 
-GitHub Pages gratis hanya untuk repositori publik (atau akun berbayar). Jangan pernah menaruh kata sandi, token, atau URL kamera klien di repositori ini.
+- Pastikan repository sudah ada di akun GitHub dan branch yang dipakai bernama `main`.
+- Untuk memakai GitHub Pages pada paket gratis, jadikan repository **public**. Repository private memerlukan paket GitHub yang mendukung Pages untuk repository private.
+- Jika baru meng-clone repository ini, pasang dependency dan pastikan build berhasil:
+
+  ```bash
+  npm ci
+  npm test
+  npm run build
+  ```
+
+### 2. Atur alamat situs Astro
+
+Buka [`astro.config.mjs`](astro.config.mjs), lalu ganti `USERNAME` dengan username akun GitHub pemilik repository. Untuk repository project bernama `CCTVICS`, konfigurasi harus seperti ini:
+
+```js
+site: 'https://USERNAME.github.io',
+base: '/CCTVICS',
+```
+
+Contoh: jika username GitHub Anda `novionics`, alamat situsnya adalah `https://novionics.github.io/CCTVICS/`. Nilai `base` harus sama dengan nama repository karena situs project berada di subfolder URL. Jika repository diganti nama, sesuaikan juga `base`.
+
+### 3. Aktifkan GitHub Pages
+
+Di halaman repository GitHub:
+
+1. Buka **Settings → Pages**.
+2. Pada bagian **Build and deployment**, pilih **GitHub Actions** sebagai **Source**.
+3. Pastikan workflow memiliki izin menerbitkan Pages. Workflow di repository ini sudah mengatur izin `pages: write` dan `id-token: write`.
+
+### 4. Terbitkan website
+
+Commit konfigurasi Astro dan perubahan website, lalu push ke branch `main`:
+
+```bash
+git add astro.config.mjs
+git commit -m "Configure GitHub Pages"
+git push origin main
+```
+
+Jika perubahan lain juga ingin diterbitkan, tambahkan file-file tersebut saat menjalankan `git add`. Push ke branch selain `main` tidak memicu deployment otomatis.
+
+### 5. Periksa deployment dan buka situs
+
+1. Di repository, buka tab **Actions** dan pilih workflow **Deploy ke GitHub Pages**.
+2. Tunggu job `build` dan `deploy` selesai dengan status berhasil.
+3. Buka **Settings → Pages** atau detail deployment pada Actions untuk melihat URL yang diterbitkan. Untuk contoh di atas, URL-nya `https://novionics.github.io/CCTVICS/`.
+
+Setelah setup awal, setiap push ke `main` akan menerbitkan versi baru secara otomatis. Perubahan mungkin perlu beberapa menit sebelum terlihat. Situs ini statis: tidak menjalankan server/backend dan tidak menyediakan database.
+
+### Jika deployment bermasalah
+
+- **Workflow tidak berjalan:** pastikan push dilakukan ke `main` dan workflow tidak dinonaktifkan di tab **Actions**.
+- **Job build gagal:** buka log job `build`; workflow memasang dependency dengan `npm ci`, menjalankan `npm test`, lalu `npm run build`.
+- **Halaman terbuka tetapi gambar atau tautan rusak:** pastikan `base` di `astro.config.mjs` sesuai nama repository (untuk project ini `/CCTVICS`). Jangan mengubahnya menjadi `/` kecuali menggunakan domain sendiri atau repository user/organization Pages.
+- **404 setelah job berhasil:** pastikan **Settings → Pages → Source** menggunakan **GitHub Actions**, lalu gunakan URL Pages yang ditampilkan GitHub.
+
+Jangan pernah menaruh kata sandi, token, atau URL kamera klien di repository ini.
 
 ### Memakai domain sendiri
 
@@ -69,6 +123,7 @@ Misalnya `cctvbanjar.com`:
 1. Di `astro.config.mjs`, ubah `site` menjadi `'https://cctvbanjar.com'` dan `base` menjadi `'/'`.
 2. Buat file `public/CNAME` yang berisi satu baris: `cctvbanjar.com`.
 3. Atur DNS domain sesuai [petunjuk custom domain GitHub Pages](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
+4. Di **Settings → Pages**, masukkan domain tersebut pada bagian **Custom domain** dan ikuti verifikasi yang ditampilkan GitHub.
 
 ## Struktur
 
